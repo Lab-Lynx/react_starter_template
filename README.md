@@ -37,7 +37,7 @@ src/
   features/     One folder per feature: its API calls and hooks
   pages/        One file per route
   stores/       Zustand stores (browser-only state)
-  lib/          Helpers such as cn()
+  lib/          Helpers such as cn() and apiClient
   test/         Test setup and the renderApp() helper
 ```
 
@@ -47,8 +47,11 @@ The `@/` import prefix means `src/`, for example `import { cn } from "@/lib/util
 
 - **A page.** Create `src/pages/my-page.tsx`, then add one entry to `children` in
   `src/app/routes.tsx`.
-- **Server data.** Put the request in `src/features/<name>/api.ts` and wrap it in a hook with
-  `useQuery` or `useMutation` from TanStack Query. The query client is already provided.
+- **Server data.** Put the request in `src/features/<name>/api.ts` with `apiClient` from
+  `@/lib/api-client`, and wrap it in a hook with `useQuery` or `useMutation` from TanStack
+  Query. The query client is already provided. Requests go to `/api`. Set `VITE_API_URL` in
+  `.env` to use another address. This project has no server of its own. In tests, replace
+  `fetch`, like `src/lib/api-client.test.ts` does.
 - **Browser-only state.** Create a Zustand store in `src/stores`.
 - **A UI component.** Run `npx shadcn@latest add input` (or any component name). The settings
   are in `components.json`.
